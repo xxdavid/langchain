@@ -1123,6 +1123,17 @@ defmodule LangChain.ChatModels.ChatAnthropic do
     message
   end
 
+  defp do_process_content_response(
+         %Message{} = message,
+         %{
+           "type" => "web_fetch_tool_result",
+           "tool_use_id" => _tool_use_id,
+           "content" => _results
+         }
+       ) do
+    message
+  end
+
   defp do_process_content_response({:error, _reason} = error, _content) do
     error
   end
